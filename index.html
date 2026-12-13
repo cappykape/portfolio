@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shane Rivera | IT portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;600;800&family=Gochi+Hand&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="intro">
+    <p class="hand" style="font-size:30px;transform:rotate(-4deg)">hi!! welcome to my corner of the internet</p>
+    <h1>Shane<br>Rivera</h1>
+    <p class="role">Aspiring SysAdmin · Network Engineer · IT Support</p>
+
+    <!-- NEW: intro actions row (resume + github side-by-side) -->
+    <div class="intro-actions">
+      <a class="disk" href="assets/resume/resume.pdf" download>
+        <span class="ph">disk<img src="assets/icons/icon-disk.png" alt="" onerror="this.remove()"></span>
+        <span>Download resume<br><span class="hand" style="font-size:18px;color:#FFD24A">save a copy of me</span></span>
+      </a>
+      <a class="disk gh" href="https://github.com/cappykape" target="_blank" rel="noopener">
+        <span class="ph">gh<img src="assets/icons/icon-github.png" alt="" onerror="this.remove()"></span>
+        <span>Visit my GitHub<br><span class="hand" style="font-size:18px;color:#FFD24A">@cappykape</span></span>
+      </a>
+    </div>
+  </div>
+  <div class="photo">
+    <div class="print">
+      <div class="tape" style="left:-28px;transform:rotate(-38deg)"></div>
+      <div class="tape" style="right:-28px;transform:rotate(36deg)"></div>
+      <div class="halftone"><div class="ph">assets/images/me.jpg<img src="assets/images/me.jpg" alt="Portrait of me" onerror="this.remove()"></div></div>
+      <p class="hand" style="text-align:center;padding-top:8px"></p>
+    </div>
+    <button class="orb" type="button" id="ping" aria-expanded="false">ping<br>me!</button>
+    <div class="reply" id="reply" role="status" hidden>Reply from me: time&lt;1ms<br>
+      <a href="mailto:xhenrii07@gmail.com">xhenrii07@gmail.com</a><br>Caloocan City, Philippines</div>
+  </div>
+</header>
+
+<div class="meadow">
+  <div class="hill" style="left:-8%;top:16px;width:62%;background:#9AD66B"></div>
+  <div class="hill" style="right:-12%;top:36px;width:70%;background:#6CBF3F"></div>
+  <svg class="cable" aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M-20 120C120 20 220 190 360 100S600 40 700 130S940 160 1020 80S1160 60 1220 110" fill="none" stroke="#0A5A9C" stroke-width="7" stroke-linecap="round"/></svg>
+  <nav class="wrap" aria-label="Filter sections" id="nav"></nav>
+</div>
+
+<main class="wrap">
+
+  <section data-tab="about" class="win about">
+    <h2 class="bar">about_me.txt</h2>
+    <p class="inside">I'm an artist and an IT person. I love troubleshooting and that feeling when you've fixed something. I also love learning! And I love Frutiger Aero.</p>
+  </section>
+
+  <section data-tab="resume" class="row">
+    <div class="win" style="flex:1 1 440px">
+      <h2 class="bar">resume.doc</h2>
+      <div class="lined">
+        <div><h3>Freelance Creative &amp; Web Specialist</h3><p><b>Remote · 2020 – Present</b></p><ul><li>Delivered end-to-end projects for 10+ clients in gaming, media and marketing, juggling several deliverables without missing deadlines</li><li>Handled client communication from brief to final delivery</li><li>Collaborated across time zones using Slack, Notion and Trello</li></ul></div>
+        <div><h3>Graphic Artist · RGS BPO</h3><p><b>Remote · 2025 – 2026</b></p><ul><li>Met daily production targets in a fast-paced, deadline-driven team</li><li>Prepared print and screen files in Photoshop, Illustrator and Canva</li></ul></div>
+        <div><h3>Associate Project Manager · Petcreations</h3><p><b>Remote · Dec 2021 – Oct 2022</b></p><ul><li>Led a team of freelance artists: task distribution, quality control and delivery</li><li>Set up Trello task tracking that improved efficiency and delivery rates</li><li>Recruited and trained new members, and administered payroll</li></ul></div>
+        <div><h3>Volunteer Media &amp; Outreach Support</h3><p><b>Church missions and community outreach</b></p><ul><li>Made photos, videos and materials for non-profit events, and managed social media</li></ul></div>
+        <div><h3>Education</h3><p><b>Mapúa Malayan Digital College</b><br>B.S. Information Technology, Networking &amp; Cybersecurity<br>2023 – Present · Expected March 2028</p><p><b>STI / CSJP</b><br>Senior High School, STEM / ICT Strand · 2021 – 2023</p></div>
+      </div>
+    </div>
+    <div class="note hand" style="flex:0 1 220px;margin-top:70px;transform:rotate(5deg)">psst, recruiter!<br>I fix computers (TESDA NC II), and I've led a creative team too.</div>
+  </section>
+
+  <section data-tab="skills" class="toolbox">
+    <h2 class="pix" style="color:#fff;text-align:center;margin-bottom:14px">my toolbox</h2>
+    <div class="tools">
+      <div class="tool"><span class="ph">icon<img src="assets/icons/icon-systems.png" alt="" onerror="this.remove()"></span><div><h3>Systems &amp; support</h3><p>Computer system installation and configuration, server setup, hardware and software maintenance, repair and troubleshooting</p></div></div>
+      <div class="tool"><span class="ph">icon<img src="assets/icons/icon-networking.png" alt="" onerror="this.remove()"></span><div><h3>Networking &amp; security</h3><p>Network setup, Cisco Packet Tracer, VLANs, OSPF, HSRP, ACLs, threat monitoring fundamentals</p></div></div>
+      <div class="tool"><span class="ph">icon<img src="assets/icons/icon-support.png" alt="" onerror="this.remove()"></span><div><h3>Tools &amp; platforms</h3><p>Jira, Trello, Slack, Notion, GitHub Pages, Microsoft and Google tools</p></div></div>
+      <div class="tool"><span class="ph">icon<img src="assets/icons/icon-web.png" alt="" onerror="this.remove()"></span><div><h3>Web &amp; creative</h3><p>HTML, CSS, web design, Photoshop, Illustrator, After Effects, Canva, video editing</p></div></div>
+    </div>
+  </section>
+
+  <section data-tab="certs">
+    <h2 class="pix title">certifications</h2>
+    <p class="hand">hung out to dry, freshly earned</p>
+    <div class="slider">
+      <button class="arrow" type="button" data-dir="-1" aria-label="Previous certificates">&lt;</button>
+      <div class="track" id="certs"></div>
+      <button class="arrow" type="button" data-dir="1" aria-label="Next certificates">&gt;</button>
+    </div>
+  </section>
+
+  <section data-tab="projects" style="display:flex;flex-direction:column;gap:28px">
+    <div><h2 class="pix title">projects &amp; homelab</h2><p class="hand">built in Packet Tracer, broken and fixed by me</p></div>
+
+    <article class="win lab">
+      <a class="ph" href="assets/images/motorph-lab.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/images/motorph-lab.png" alt="MotorPH wide area network linking six sites"></a>
+      <div class="text">
+        <p class="pix">LAB #001 · TEAM OF 2</p>
+        <h3>MotorPH Network</h3>
+        <p>A network connecting MotorPH's headquarters and five branches. Each site has backup routers and links, departments are separated with VLANs, and OSPF handles routing between sites.</p>
+        <p><b>My part:</b> I handled the network assessment, requirements gathering, design, documentation and configuration in Cisco Packet Tracer.</p>
+        <!-- NEW: wrapped buttons in a row + added GitHub link -->
+        <div class="btn-row">
+          <a class="get" href="downloads/motorph-network.pkt" download>Download .pkt file</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="win lab">
+      <a class="ph" href="assets/images/motorph-cyclist-lab.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/images/motorph-cyclist-lab.png" alt="Cyclist campus network and backup site connected to MotorPH"></a>
+      <div class="text">
+        <p class="pix">LAB #002 · TEAM OF 3</p>
+        <h3>MotorPH + Cyclist Expansion</h3>
+        <p>We redesigned Cyclist's single-switch network and joined it to MotorPH, with backup routers, firewalls and core switches, Wi-Fi for each department and a backup site in Naga City.</p>
+        <p><b>Bug we hit:</b> with many access points nearby, phones connected at random and got no IP address. We tested one access point and phone at a time, with the others off.</p>
+        <p><b>My part:</b> I designed the backup plan, with a hot site for the database and a warm site for the retail showroom and operations. I also configured the DHCP servers.</p>
+        <!-- NEW: wrapped buttons in a row + added GitHub link -->
+        <div class="btn-row">
+          <a class="get" href="downloads/motorph-cyclist-expansion.pkt" download>Download .pkt file</a>
+        </div>
+      </div>
+    </article>
+
+  <article class="win lab">
+    <a class="ph slideshow" href="assets/images/motorph1.png" target="_blank" rel="noopener" title="Open full size">
+      <img class="slide active" src="assets/images/motorph1.png" alt="MotorPH Payroll System GUI">
+      <img class="slide" src="assets/images/motorph2.png" alt="">
+      <img class="slide" src="assets/images/motorph3.png" alt="">
+      <img class="slide" src="assets/images/motorph4.png" alt="">
+    </a>
+    <div class="text">
+      <p class="pix">PROJECT · OOP · MS2</p>
+      <h3>MotorPH Payroll System (OOP)</h3>
+      <p>A GUI-based payroll system built as the Object-Oriented Programming continuation of the original MotorPH Payroll System from Computer Programming 2. This reflects the team's Milestone 2 (MS2) submission — the current implemented state of the system.</p>
+      <div class="btn-row">
+        <a class="get" href="https://github.com/cappykape/MotorPH" target="_blank" rel="noopener">Download on GitHub</a>
+      </div>
+    </div>
+  </article>
+
+    <!-- NEW: CapyDiary project card -->
+    <article class="win lab">
+    <a class="ph" href="assets/images/capydiary.gif" target="_blank" rel="noopener" title="Open full size">
+      <img src="assets/images/capydiary.gif" alt="CapyDiary AI companion interface">
+    </a>
+      <div class="text">
+        <p class="pix">PROJECT · AI COMPANION</p>
+        <h3>CapyDiary</h3>
+        <p><i>Your bestie who listens. The page that remembers.</i></p>
+        <p>A pocket-sized AI companion powered by the Google Gemini API — customizable AI personalities, daily conversations, and AI-generated diary entries from meaningful moments. A cozy digital space for conversation, reflection, and self-expression.</p>
+        <div class="btn-row">
+        <a class="get" href="https://github.com/cappykape/CapyDiary" target="_blank" rel="noopener">Download on GitHub</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section data-tab="art">
+    <h2 class="pix title">my artworks</h2>
+    <p class="hand">things I make when the servers are behaving</p>
+    <div class="slider">
+      <button class="arrow" type="button" data-dir="-1" aria-label="Previous artworks">&lt;</button>
+      <div class="track" id="art"></div>
+      <button class="arrow" type="button" data-dir="1" aria-label="Next artworks">&gt;</button>
+    </div>
+  </section>
+</main>
+
+<footer><p class="hand">xhenrii07@gmail.com ;)</p></footer>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+Put these files in this folder (lowercase, exactly as written):
+me.jpg
+motorph-lab.png
+motorph-cyclist-lab.png

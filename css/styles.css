@@ -1,0 +1,821 @@
+/* ==========================================================================
+   TABLE OF CONTENTS
+   --------------------------------------------------------------------------
+   01. Design tokens
+   02. Reset & base
+   03. Typography helpers
+   04. Layout helpers
+   05. Image placeholders
+   06. Header — intro
+   07. Header — photo, print, tape
+   08. Header — resume disk
+   09. Header — ping orb & reply
+   10. Meadow nav
+   11. Main layout & window chrome
+   12. About
+   13. Resume
+   14. Skills toolbox
+   15. Slider (shared)
+   16. Certificates
+   17. Artworks
+   18. Projects / lab
+   19. Footer
+   20. Motion preferences
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. DESIGN TOKENS
+   ========================================================================== */
+:root {
+  /* palette */
+  --navy:         #0B2E4F;
+  --navy-rgb:     11, 46, 79;
+  --blue:         #0A5A9C;
+  --blue-mid:     #1677BE;
+  --blue-bright:  #3B93D0;
+  --sky:          #D6F0FF;
+  --sky-light:    #F8FCFF;
+  --sky-deep:     #A9DBFA;
+  --rule:         #CFE6F7;
+  --yellow:       #FFD24A;
+  --green:        #6CBF3F;
+  --green-light:  #9AD66B;
+  --note:         #FFE89A;
+  --white:        #fff;
+
+  /* type */
+  --font-body:    'Nunito Sans', sans-serif;
+  --font-display: 'Pixelify Sans', sans-serif;
+  --font-hand:    'Gochi Hand', cursive;
+
+  /* layout */
+  --wrap:         1088px;
+  --gutter:       24px;
+
+  /* effects */
+  --window-radius: 18px 18px 8px 8px;
+}
+
+
+/* ==========================================================================
+   02. RESET & BASE
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--sky);
+  color: var(--navy);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, p { margin: 0; }
+p  { line-height: 1.6; }
+h3 { font-size: 18px; }
+a  { color: var(--blue); }
+img { display: block; max-width: 100%; }
+
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   03. TYPOGRAPHY HELPERS
+   ========================================================================== */
+.hand {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.pix { font-family: var(--font-display); }
+
+
+/* ==========================================================================
+   04. LAYOUT HELPERS
+   ========================================================================== */
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.title { font-size: 36px; }
+
+
+/* ==========================================================================
+   05. IMAGE PLACEHOLDERS
+   (the label shows until your file exists)
+   ========================================================================== */
+.ph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 4px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: var(--sky);
+  border: 2px dashed var(--blue-mid);
+  font-size: 12px;
+  text-align: center;
+}
+
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ==========================================================================
+   06. HEADER — INTRO
+   ========================================================================== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+
+.intro {
+  display: flex;
+  flex: 1 1 380px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding-top: 24px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 4px 4px 0 var(--white);
+}
+
+.role {
+  padding: 8px 14px;
+  background: var(--sky-light);
+  border-radius: 4px 16px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+
+/* ==========================================================================
+   07. HEADER — PHOTO, PRINT, TAPE
+   ========================================================================== */
+.photo {
+  position: relative;
+  flex: 0 1 420px;
+  min-width: 0;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+.print {
+  position: relative;
+  margin: 14px 24px 0;
+  padding: 16px 16px 12px;
+  background: var(--white);
+  box-shadow: 10px 14px 0 rgba(var(--navy-rgb), .18);
+  transform: rotate(3deg);
+}
+
+.print .ph { aspect-ratio: 4 / 5; }
+
+.halftone { position: relative; }
+
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgba(10, 90, 156, .3) 1.2px, transparent 1.6px) 0 0 / 7px 7px;
+  pointer-events: none;
+}
+
+.tape {
+  position: absolute;
+  top: -14px;
+  width: 96px;
+  height: 28px;
+  background: rgba(255, 210, 74, .78);
+}
+
+
+/* ==========================================================================
+   08. HEADER — RESUME DISK
+   ========================================================================== */
+.disk {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 12px 14px;
+  background: var(--navy);
+  border-radius: 6px 20px 6px 6px;
+  box-shadow: 6px 7px 0 rgba(var(--navy-rgb), .22);
+  color: var(--white);
+  font-weight: 800;
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition:
+    transform .25s cubic-bezier(.34, 1.56, .64, 1),
+    box-shadow .25s cubic-bezier(.34, 1.56, .64, 1);
+  will-change: transform;
+}
+
+
+.disk:hover {
+  transform: rotate(-2deg) translateY(-4px) scale(1.03);
+  box-shadow: 6px 12px 0 rgba(var(--navy-rgb), .22);
+}
+
+
+.disk:active {
+  transform: rotate(-2deg) scale(.97);
+  box-shadow: 6px 4px 0 rgba(var(--navy-rgb), .22);
+  transition-duration: .1s;
+  transition-timing-function: ease-out;
+}
+
+.disk .ph {
+  width: 46px;
+  height: 46px;
+  color: var(--navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disk:hover  { transform: rotate(-2deg); }
+  .disk:active { transform: rotate(-2deg); }
+}
+
+
+/* ==========================================================================
+   09. HEADER — PING ORB & REPLY
+   ========================================================================== */
+.orb {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 124px;
+  height: 124px;
+  background: radial-gradient(circle at 50% 18%,
+    var(--blue-bright) 0,
+    var(--blue-mid) 30%,
+    var(--blue) 75%);
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 10px 12px rgba(255, 255, 255, .55),
+    0 8px 0 rgba(var(--navy-rgb), .22);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: rotate(-9deg);
+  transition:
+    transform .34s cubic-bezier(.34, 1.56, .64, 1),
+    box-shadow .34s cubic-bezier(.34, 1.56, .64, 1);
+  will-change: transform;
+}
+
+
+.orb:hover {
+  transform: rotate(-9deg) scale(1.06);
+  box-shadow:
+    inset 0 10px 12px rgba(255, 255, 255, .55),
+    0 12px 0 rgba(var(--navy-rgb), .22);
+}
+
+
+.orb:active {
+  transform: rotate(-9deg) scale(.94) translateY(3px);
+  box-shadow:
+    inset 0 10px 12px rgba(255, 255, 255, .55),
+    0 3px 0 rgba(var(--navy-rgb), .22);
+  transition-duration: .1s;
+  transition-timing-function: ease-out;
+}
+
+.reply {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 65%;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+  background: var(--navy);
+  border: 2px solid var(--white);
+  border-radius: 10px;
+  color: var(--white);
+  font: 14px/1.7 monospace;
+}
+
+.reply a { color: var(--yellow); }
+
+
+
+
+/* ==========================================================================
+   10. MEADOW NAV
+   ========================================================================== */
+.meadow {
+  position: relative;
+  padding-top: 96px;
+  overflow: hidden;
+  background: linear-gradient(transparent 70px, var(--green) 70px);
+}
+
+.hill {
+  position: absolute;
+  height: 180px;
+  border-radius: 50%;
+}
+
+.cable {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  height: 160px;
+}
+
+nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 48px;
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 132px;
+  background: none;
+  border: 0;
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  background: linear-gradient(var(--white) 0, var(--sky) 48%, var(--sky-deep) 52%, var(--sky) 100%);
+  border: 3px solid var(--white);
+  border-radius: 24px;
+  box-shadow: 0 7px 0 rgba(var(--navy-rgb), .2);
+  font-size: 12px;
+  font-weight: 400;
+  transition: transform .15s;
+}
+
+.tile img {
+  position: absolute;
+  inset: 8px;
+  width: 62px;
+  height: 62px;
+  background: var(--sky);
+  object-fit: contain;
+}
+
+.label {
+  padding: 3px 10px;
+  background: var(--sky-light);
+  border-radius: 8px;
+}
+
+/* nav states */
+.icon:hover .tile {
+  transform: translateY(-8px) rotate(4deg);
+}
+
+.icon[aria-pressed="true"] .tile {
+  background: var(--yellow);
+  transform: translateY(-12px) rotate(-5deg);
+}
+
+.icon[aria-pressed="true"] .tile img { background: var(--yellow); }
+
+.icon[aria-pressed="true"] .label {
+  background: var(--navy);
+  color: var(--white);
+}
+
+
+/* ==========================================================================
+   11. MAIN LAYOUT & WINDOW CHROME
+   ========================================================================== */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-top: 72px;
+  padding-bottom: 80px;
+}
+
+.win {
+  overflow: hidden;
+  background: var(--sky-light);
+  border: 2px solid var(--blue);
+  border-radius: var(--window-radius);
+  box-shadow: 10px 12px 0 rgba(var(--navy-rgb), .16);
+}
+
+.bar {
+  padding: 10px 18px;
+  background: linear-gradient(var(--blue-mid), var(--blue));
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .55);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.note {
+  padding: 18px 20px;
+  background: var(--note);
+  box-shadow: 4px 6px 0 rgba(var(--navy-rgb), .18);
+}
+
+
+/* ==========================================================================
+   12. ABOUT
+   ========================================================================== */
+.about {
+  align-self: center;
+  width: 100%;
+  max-width: 680px;
+  transform: rotate(-1deg);
+}
+
+.about .inside {
+  padding: 24px 28px;
+  font-size: 19px;
+}
+
+
+/* ==========================================================================
+   13. RESUME
+   ========================================================================== */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.lined {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 28px 32px;
+  background: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
+}
+
+.lined ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.lined p + p { margin-top: 12px; }
+
+
+/* ==========================================================================
+   14. SKILLS TOOLBOX
+   ========================================================================== */
+.toolbox {
+  padding: 18px;
+  background: var(--blue-mid);
+  border: 3px solid var(--navy);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 8px 0 rgba(255, 255, 255, .35),
+    10px 12px 0 rgba(var(--navy-rgb), .16);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 14px;
+}
+
+.tool {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  background: var(--sky-light);
+  border-radius: 10px;
+}
+
+.tool .ph {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+
+/* ==========================================================================
+   15. SLIDER (shared by certs & art)
+   ========================================================================== */
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.track {
+  display: flex;
+  flex: 1;
+  gap: 28px;
+  min-width: 0;
+  padding: 28px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-padding: 0 12px;
+  scroll-snap-type: x mandatory;
+}
+
+.track::-webkit-scrollbar { display: none; }
+
+.track > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.track > :first-child { margin-left: auto; }
+.track > :last-child  { margin-right: auto; }
+
+.arrow {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(var(--blue-mid), var(--blue));
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 5px 0 rgba(var(--navy-rgb), .22);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+
+/* ==========================================================================
+   16. CERTIFICATES
+   ========================================================================== */
+.cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 232px;
+  padding: 30px 18px 20px;
+  background: var(--sky-light);
+  box-shadow: 5px 7px 0 rgba(var(--navy-rgb), .16);
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+.cert:nth-child(even) { transform: rotate(3deg); }
+
+.cert a.ph {
+  width: 196px;
+  height: 140px;
+  background: var(--white);
+  border: 0;
+}
+
+.cert .tape { left: 68px; }
+
+.cert h3 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.cert p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.cert .cred {
+  overflow-wrap: anywhere;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.cert .ph img {
+  background: var(--white);
+  object-fit: contain;
+}
+
+
+/* ==========================================================================
+   17. ARTWORKS
+   ========================================================================== */
+.art {
+  width: 260px;
+  max-width: 80%;
+  padding: 12px 12px 14px;
+  background: var(--white);
+  box-shadow: 6px 8px 0 rgba(var(--navy-rgb), .18);
+  text-align: center;
+  transform: rotate(-4deg);
+}
+
+.art:nth-child(even) { transform: rotate(3deg); }
+
+.art .ph {
+  margin-bottom: 8px;
+  aspect-ratio: 1;
+}
+
+
+/* ==========================================================================
+   18. PROJECTS / LAB
+   ========================================================================== */
+.lab {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lab > .ph {
+  flex: 1 1 340px;
+  min-height: 260px;
+}
+
+.lab > .ph img {
+  background: var(--white);
+  object-fit: contain;
+}
+
+.lab > .text {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+.get {
+  padding: 12px 20px;
+  background: linear-gradient(var(--blue-mid), var(--blue));
+  border-radius: 999px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .45),
+    0 4px 0 rgba(var(--navy-rgb), .2);
+  color: var(--white);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+
+/* ==========================================================================
+   19. FOOTER
+   ========================================================================== */
+footer {
+  padding: 32px 24px;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   20. MOTION PREFERENCES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   21. CUSTOM CURSORS
+   ========================================================================== */
+:root {
+  --cursor-arrow: url("../assets/cursors/cursor-arrow.png") 0 0, default;
+  --cursor-hand:  url("../assets/cursors/cursor-hand.png")  6 2, pointer;
+}
+
+/* Default cursor everywhere */
+html { cursor: var(--cursor-arrow); }
+
+/* Hand cursor on anything clickable */
+a,
+button,
+label,
+[role="button"],
+.icon,
+.orb,
+.disk,
+.arrow,
+.get {
+  cursor: var(--cursor-hand);
+}
+
+.arrow:disabled { cursor: var(--cursor-arrow); }
+
+/* ==========================================================================
+   22. INTRO ACTIONS (resume + github buttons)
+   ========================================================================== */
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.disk.gh {
+  background: #24292F;
+  color: var(--white);
+}
+
+.disk.gh .ph {
+  background: var(--white);
+  border-color: transparent;
+}
+
+
+/* ==========================================================================
+   23. BUTTON ROW (multiple actions per project)
+   ========================================================================== */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.get.alt {
+  background: var(--sky-light);
+  color: var(--blue);
+  box-shadow:
+    inset 0 0 0 2px var(--blue-mid),
+    0 4px 0 rgba(var(--navy-rgb), .12);
+}
+
+.get.alt:hover {
+  background: var(--sky);
+}
+
+/* ==========================================================================
+   24. SLIDESHOW (auto-rotating project gallery)
+   ========================================================================== */
+.slideshow {
+  position: relative;
+  overflow: hidden;
+}
+
+.slideshow .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+
+.slideshow .slide.active {
+  opacity: 1;
+}
